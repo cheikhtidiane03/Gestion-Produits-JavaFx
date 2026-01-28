@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.cheikh.projet_java_fx.controllers.UserDashboardController"
+            stylesheets="@../css/style.css"
+            prefWidth="1100"
+            prefHeight="750">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <Text text="MES PRODUITS" styleClass="dashboard-title" />
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="welcomeLabel" text="Bienvenue, Utilisateur" styleClass="welcome-text"/>
+
+            <Button text="Déconnexion"
+                    onAction="#handleLogout"
+                    styleClass="btn-secondary"
+                    prefWidth="140"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="25" styleClass="dashboard-content">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Button text="Ajouter Produit"
+                        onAction="#handleAddProduct"
+                        styleClass="btn-primary"
+                        prefWidth="180"
+                        prefHeight="40"/>
+
+                <Button text="Modifier"
+                        onAction="#handleEditProduct"
+                        styleClass="btn-secondary"
+                        prefWidth="130"
+                        prefHeight="40"/>
+
+                <Button text="Supprimer"
+                        onAction="#handleDeleteProduct"
+                        styleClass="btn-danger"
+                        prefWidth="130"
+                        prefHeight="40"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Rafraîchir"
+                        onAction="#handleRefresh"
+                        styleClass="btn-secondary"
+                        prefWidth="130"
+                        prefHeight="40"/>
+            </HBox>
+
+            <VBox VBox.vgrow="ALWAYS" spacing="15">
+                <Label text="Liste de vos produits" styleClass="section-title" style="-fx-font-size: 18;"/>
+
+                <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idColumn"
+                                     text="ID"
+                                     prefWidth="60"
+                                     style="-fx-alignment: CENTER;"/>
+
+                        <TableColumn fx:id="libelleColumn"
+                                     text="Libellé du produit"
+                                     prefWidth="350"/>
+
+                        <TableColumn fx:id="prixColumn"
+                                     text="Prix unitaire"
+                                     prefWidth="150"
+                                     style="-fx-alignment: CENTER_RIGHT;"/>
+
+                        <TableColumn fx:id="quantiteColumn"
+                                     text="Quantité"
+                                     prefWidth="120"
+                                     style="-fx-alignment: CENTER;"/>
+
+                        <TableColumn fx:id="dateColumn"
+                                     text="Date d'ajout"
+                                     prefWidth="200"
+                                     style="-fx-alignment: CENTER;"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <HBox spacing="30" alignment="CENTER">
+                <VBox alignment="CENTER" styleClass="stat-box" prefWidth="200">
+                    <Label text="Total produits" styleClass="stat-label" style="-fx-font-size: 14;"/>
+                    <Label fx:id="totalProductsLabel" text="0" styleClass="stat-value" style="-fx-font-size: 32;"/>
+                </VBox>
+
+                <VBox alignment="CENTER" styleClass="stat-box" prefWidth="250">
+                    <Label text="Valeur totale" styleClass="stat-label" style="-fx-font-size: 14;"/>
+                    <Label fx:id="totalValueLabel" text="0.00 €" styleClass="stat-value" style="-fx-font-size: 32;"/>
+                </VBox>
+
+                <VBox alignment="CENTER" styleClass="stat-box" prefWidth="200">
+                    <Label text="Stock total" styleClass="stat-label" style="-fx-font-size: 14;"/>
+                    <Label fx:id="totalStockLabel" text="0" styleClass="stat-value" style="-fx-font-size: 32;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer" spacing="20">
+            <padding>
+                <Insets top="15" right="30" bottom="15" left="30"/>
+            </padding>
+
+            <Label fx:id="statusLabel"
+                   text="Prêt"
+                   styleClass="status-text"
+                   style="-fx-font-size: 13;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Gestion Produits v1.0"
+                   style="-fx-text-fill: #6c757d; -fx-font-size: 12;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

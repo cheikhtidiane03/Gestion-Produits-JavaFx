@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.cheikh.projet_java_fx.controllers.LoginController"
+      alignment="CENTER" spacing="20" styleClass="login-container"
+      stylesheets="@../css/style.css" prefWidth="400" prefHeight="500">
+
+    <VBox alignment="CENTER" spacing="10">
+        <Text text="GESTION" styleClass="app-title" />
+        <Text text="Utilisateurs et Produits" styleClass="app-subtitle" />
+    </VBox>
+
+    <VBox spacing="15" styleClass="login-form" alignment="CENTER">
+        <VBox spacing="5">
+            <Label text="Nom d'utilisateur" styleClass="form-label"/>
+            <TextField fx:id="usernameField" promptText="Entrez votre username"
+                       styleClass="form-field" prefWidth="300"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Mot de passe" styleClass="form-label"/>
+            <PasswordField fx:id="passwordField" promptText="Entrez votre mot de passe"
+                           styleClass="form-field" prefWidth="300"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" text="" styleClass="error-label" wrapText="true" maxWidth="300"/>
+
+        <Button fx:id="loginButton" text="SE CONNECTER" onAction="#handleLogin"
+                styleClass="btn-primary" prefWidth="300" prefHeight="40"/>
+    </VBox>
+
+    <VBox spacing="5" alignment="CENTER" styleClass="info-box">
+        <Text text="Comptes de test:" styleClass="info-title"/>
+        <Text text="Admin: admin / admin123" styleClass="info-text"/>
+        <Text text="User: user1 / user123" styleClass="info-text"/>
+    </VBox>
+
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+</VBox>

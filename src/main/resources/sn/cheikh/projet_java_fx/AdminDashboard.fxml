@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.cheikh.projet_java_fx.controllers.AdminDashboardController"
+            stylesheets="@../css/style.css"
+            prefWidth="1000"
+            prefHeight="700">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <Text text="TABLEAU DE BORD ADMIN" styleClass="dashboard-title" />
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="welcomeLabel" text="Bienvenue, Admin" styleClass="welcome-text"/>
+
+            <Button text="Déconnexion"
+                    onAction="#handleLogout"
+                    styleClass="btn-secondary"
+                    prefWidth="140"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="25" styleClass="dashboard-content">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Button text="Ajouter Utilisateur"
+                        onAction="#handleAddUser"
+                        styleClass="btn-primary"
+                        prefWidth="200"
+                        prefHeight="40"/>
+
+                <Button text="Rafraîchir"
+                        onAction="#handleRefresh"
+                        styleClass="btn-secondary"
+                        prefWidth="140"
+                        prefHeight="40"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox alignment="CENTER" spacing="5" style="-fx-background-color: white; -fx-padding: 10 20; -fx-background-radius: 8; -fx-border-color: #dee2e6; -fx-border-radius: 8;">
+                    <Label text="Total utilisateurs" style="-fx-font-size: 11; -fx-text-fill: #6c757d;"/>
+                    <Label fx:id="totalUsersLabel" text="0" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+                </VBox>
+            </HBox>
+
+            <VBox VBox.vgrow="ALWAYS" spacing="15">
+                <Label text="Liste des utilisateurs" styleClass="section-title" style="-fx-font-size: 18;"/>
+
+                <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idColumn"
+                                     text="ID"
+                                     prefWidth="60"
+                                     style="-fx-alignment: CENTER;"/>
+
+                        <TableColumn fx:id="usernameColumn"
+                                     text="Nom d'utilisateur"
+                                     prefWidth="180"/>
+
+                        <TableColumn fx:id="emailColumn"
+                                     text="Email"
+                                     prefWidth="250"/>
+
+                        <TableColumn fx:id="roleColumn"
+                                     text="Rôle"
+                                     prefWidth="100"
+                                     style="-fx-alignment: CENTER;"/>
+
+                        <TableColumn fx:id="dateColumn"
+                                     text="Date création"
+                                     prefWidth="200"
+                                     style="-fx-alignment: CENTER;"/>
+
+                        <TableColumn fx:id="actionsColumn"
+                                     text="Actions"
+                                     prefWidth="180"
+                                     style="-fx-alignment: CENTER;"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer" spacing="20">
+            <padding>
+                <Insets top="15" right="30" bottom="15" left="30"/>
+            </padding>
+
+            <Label fx:id="statusLabel"
+                   text="Prêt"
+                   styleClass="status-text"
+                   style="-fx-font-size: 13;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Gestion Utilisateurs v1.0"
+                   style="-fx-text-fill: #6c757d; -fx-font-size: 12;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
